@@ -1,3 +1,8 @@
+:root {
+    --header-colour: #186632;
+    --footer-colour: black;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -11,7 +16,7 @@ body {
 }
 
 header {
-    background-color: darkgrey;
+    background-color: var(--header-colour);
     margin-top: 0;
     padding: 1em;
 }
@@ -24,7 +29,7 @@ main {
 }
 
 footer {
-    background-color: black;
+    background-color: var(--footer-colour);
     color: white;
     text-align: center;
     padding: 1em;
@@ -88,7 +93,6 @@ button:hover {
 }
 
 table, th, td {
-    border: 1px solid black;
     justify-content: center;
     text-align: center;
     padding: 0.2em;
@@ -97,6 +101,8 @@ table, th, td {
 table {
     border-collapse: collapse;
     margin-top: 1rem;
+    border: 1px solid black;
+    border-radius: 20px;
 }
 
 tr:nth-child(even) {
