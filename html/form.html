@@ -43,15 +43,20 @@
 
         <input type="submit" value="Submit">
     </form>
-    <div class="validation_box" id="user_form_infobox">
-        <div id="all_clear"><p>Όλα σωστά!</p></div>
-        <div id="email_error"><p>Το email δεν είναι σωστό.</p></div>
-        <div id="fname_error"><p>Το όνομα δεν είναι σωστό.</p></div>
-        <div id="lname_error"><p>Το επώνυμο δεν είναι σωστό.</p></div>
-        <div id="passwd_error"><p>Ο κωδικός είναι λανθασμένος. Ένας σωστός κωδικός πρέπει να περιέχει έναν κεφαλαίο χαρακτήρα, έναν πεζό χαρακτήρα, έναν αριθμό, έναν ειδικό χαρακτήρα (!@#$%^&*), και να έχει μήκος τουλάχιστον 8 χαρακτήρες.</p></div>
-        <div id="passwd_match_error"><p>Οι κωδικοί δεν ταιριάζουν.</p></div>
-      
-    </div>
+    <aside class="validation_box" id="user_form_infobox">
+        <h3>Έλεγχος στοιχείων</h3>
+        <ul class="checks">
+            <li id="email_error"><strong>E-Mail:</strong> <span class="msg"></span></li>
+            <li id="fname_error"><strong>Όνομα:</strong> <span class="msg"></span></li>
+            <li id="lname_error"><strong>Επώνυμο:</strong> <span class="msg"></span></li>
+            <li id="passwd_error">
+                <strong>Κωδικός:</strong>
+                <ul id="passwd_rules"></ul>
+            </li>
+            <li id="passwd_match_error"><strong>Επιβεβαίωση:</strong> <span class="msg"></span></li>
+        </ul>
+        <p id="all_clear" class="all_clear" hidden>Όλα σωστά!</p>
+    </aside>
 </div>
 
 

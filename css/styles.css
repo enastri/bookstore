@@ -79,17 +79,65 @@ button:hover {
 
 .form_and_side {
     display: flex;
-    gap: 5rem;
+    gap: 2rem;
+    align-items: flex-start;
 }
 
 .validation_box {
-    justify-content: center;
-    text-align: center;
-    background-color: rgba(200, 0, 0, 0.8);
-    padding: 1rem;
-    border-radius: 10px;
-    min-width: 20rem;
-    color: white;
+    flex: 0 0 320px;
+    position: sticky;
+    top: 1rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-left: 5px solid #c62828;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.validation_box.valid { border-left-color: #2e7d32; }   /* green when all valid */
+.validation_box h3 { margin: 0 0 0.75rem; font-size: 1rem; }
+
+.validation_box [hidden] { display: none; }
+
+.checks,
+#passwd_rules { list-style: none; margin: 0; padding: 0; }
+
+.checks > li {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #f3f3f3;
+    color: #555;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+.checks > li::before { content: "○ "; }
+
+.checks > li.ok   { background: rgba(46, 125, 50, 0.1);  color: #2e7d32; }
+.checks > li.ok::before   { content: "✓ "; }
+
+.checks > li.fail { background: rgba(198, 40, 40, 0.08); color: #c62828; }
+.checks > li.fail::before { content: "✗ "; }
+
+#passwd_rules { margin-top: 0.4rem; }
+#passwd_rules li { color: #555; padding: 0.1rem 0; }
+#passwd_rules li::before { content: "○ "; }
+#passwd_rules li.ok { color: #2e7d32; }
+#passwd_rules li.ok::before { content: "✓ "; }
+#passwd_rules li.fail { color: #c62828; }
+#passwd_rules li.fail::before { content: "✗ "; }
+
+.all_clear {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    background: rgba(46, 125, 50, 0.1);
+    color: #2e7d32;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .form_and_side { flex-direction: column; }
+    .validation_box { flex-basis: auto; width: 100%; position: static; }
 }
 
 table, th, td {
