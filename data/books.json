@@ -1,0 +1,16 @@
+[
+    {
+        "title": "The Traitor Baru Cormorant",
+        "author": "Seth Dickinson",
+        "genre": "Fantasy",
+        "price": 10,
+        "availability": true
+    },
+    {
+        "title": "House of Leaves",
+        "author": "Mark Z. Danielewski",
+        "genre": "Mystery",
+        "price": 20,
+        "availability": false
+    }
+]

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Προϊόντα</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header>
+        <h2>Προϊόντα</h2>
+        <ul>
+            <li><a href="index.html">Αρχική</a></li>
+            <li><a href="users.html">Χρήστες</a></li>
+            <li><a href="products.html">Προϊόντα</a></li>
+            <li><a href="form.html">Εγγραφή</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <p>
+            <select id="search_criterion">
+                <option value="title">Τίτλος</option>
+                <option value="genre">Είδος</option>
+                <option value="price">Τιμή</option>
+                <option value="availability">Διαθεσιμότητα</option>
+            </select>
+            <input type="text" id="product_search" onkeyup="productSearch()" placeholder="Search..">
+        </p>
+
+        <table id="products_table">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Τίτλος</th>
+                    <th onclick="sortTable(1)">Είδος</th>
+                    <th onclick="sortTable(2)">Τιμή</th>
+                    <th onclick="sortTable(3)">Διαθεσιμότητα</th>
+                    <th>Ενέργειες</th>
+                </tr>
+            </thead>
+            <tbody id="products_table_body"></tbody>
+        </table>
+
+        <p id="empty_message" hidden>Δεν έχουν αποθηκευτεί ακόμη προϊόντα.</p>
+    </main>
+
+    <script src="../js/products.js"></script>
+</body>
+
+
+<footer>
+<div class="contact-info">
+    <p>Χαρά Γλυνάτση<br>
+        Αριθμός Μητρώου: 3210040
+    </p>
+</div>
+<div class="contact-info">
+    <p>Πολύβιος Τσίτσος<br>
+        Αριθμός Μητρώου: 3170163
+    </p>
+</div>
+</footer>
+</html>
