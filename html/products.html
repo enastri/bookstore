@@ -2,19 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Προϊόντα</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 
 <body>
     <header>
-        <h2>Προϊόντα</h2>
-        <ul>
-            <li><a href="index.html">Αρχική</a></li>
-            <li><a href="users.html">Χρήστες</a></li>
-            <li><a href="products.html">Προϊόντα</a></li>
-            <li><a href="form.html">Εγγραφή</a></li>
-        </ul>
+        <h2>Header</h2>
+        <button class="navbutton" id="toggle" onclick="toggleNavbar()">Περιήγηση</button>
+        <div class="navigation" id="navbar">
+            <ul>
+                <li><a href="index.html">Αρχική</a></li>
+                <li><a href="users.html">Χρήστες</a></li>
+                <li><a href="products.html">Προϊόντα</a></li>
+                <li><a href="form.html">Εγγραφή</a></li>
+            </ul>
+        </div>
+        <script src="../js/navbar.js"></script>
     </header>
 
     <main>
@@ -42,6 +47,7 @@
         </table>
 
         <p id="empty_message" hidden>Δεν έχουν αποθηκευτεί ακόμη προϊόντα.</p>
+        <button id="loader" onclick="loadFromJSON()">Φόρτωση από αρχείο</button>
     </main>
 
     <script src="../js/products.js"></script>

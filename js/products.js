@@ -5,6 +5,10 @@ const emptyMessage = document.getElementById("empty_message");
 const products = JSON.parse(localStorage.getItem(storageKey) || "[]");
 
 if (!localStorage.getItem("products")) {
+    loadFromJSON();
+}
+
+function loadFromJSON() {
     fetch("../data/books.json")
         .then(response => response.json())
         .then(books => {

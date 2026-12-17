@@ -9,12 +9,16 @@
 <body>
 <header>
 <h2>Header</h2>
-<ul>
-    <li><a href="index.html">Αρχική</a></li>
-    <li><a href="users.html">Χρήστες</a></li>
-    <li><a href="products.html">Προϊόντα</a></li>
-    <li><a href="form.html">Εγγραφή</a></li>
-</ul>
+<button class="navbutton" id="toggle" onclick="toggleNavbar()">Περιήγηση</button>
+<div class="navigation" id="navbar">
+    <ul>
+        <li><a href="index.html">Αρχική</a></li>
+        <li><a href="users.html">Χρήστες</a></li>
+        <li><a href="products.html">Προϊόντα</a></li>
+        <li><a href="form.html">Εγγραφή</a></li>
+    </ul>
+</div>
+<script src="../js/navbar.js"></script>
 </header>
 
 <main>
@@ -28,8 +32,6 @@
     </p>
 </div>
 </main>
-
-<script src="../js/script.js"></script>
 <footer>
 <div class="contact-info">
     <p>Χαρά Γλυνάτση<br>
