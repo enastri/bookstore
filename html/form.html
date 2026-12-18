@@ -9,7 +9,12 @@
 <body>
 <header>
     <h2>Header</h2>
-    <button class="navbutton" id="toggle" onclick="toggleNavbar()">Περιήγηση</button>
+    <button class="navbutton" id="toggle" onclick="toggleNavbar()"
+            aria-label="Toggle navigation" aria-controls="navbar" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
     <div class="navigation" id="navbar">
         <ul>
             <li><a href="index.html">Αρχική</a></li>

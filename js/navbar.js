@@ -1,8 +1,6 @@
 function toggleNavbar() {
-    var x = document.getElementById("navbar");
-    if (x.style.display === "block") {
-        x.style.display = "none";
-    } else {
-        x.style.display = "block";
-    }
+    var nav = document.getElementById("navbar");
+    var button = document.getElementById("toggle");
+    var isOpen = nav.classList.toggle("open");
+    button.setAttribute("aria-expanded", isOpen);
 }
