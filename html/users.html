@@ -28,28 +28,38 @@
     </header>
 
     <main>
-        <p>
-            <select id="search_criterion">
-                <option value="fname">Όνομα</option>
-                <option value="lname">Επώνυμο</option>
-                <option value="email">E-Mail</option>
-            </select>
-            <input type="text" id="user_search" onkeyup="userSearch()" placeholder="Search..">
-        </p>
+        <section aria-labelledby="users-title">
+            <h1 id="users-title">Χρήστες</h1>
 
-        <table id="users_table">
-            <thead>
-                <tr>
-                    <th onclick="sortTable(0)">Email</th>
-                    <th onclick="sortTable(1)">Όνομα</th>
-                    <th onclick="sortTable(2)">Επώνυμο</th>
-                    <th onclick="sortTable(3)">Ρόλος</th>
-                </tr>
-            </thead>
-            <tbody id="users_table_body"></tbody>
-        </table>
+            <div class="table-controls">
+                <label for="user_search">Αναζήτηση:</label>
+                <input type="search" id="user_search" placeholder="Όνομα, επώνυμο ή email">
 
-        <p id="empty_message" hidden>Δεν έχουν αποθηκευτεί ακόμη χρήστες.</p>
+                <label for="role_filter">Ρόλος:</label>
+                <select id="role_filter">
+                    <option value="all">Όλοι</option>
+                    <option value="Admin">Admin</option>
+                    <option value="User">User</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="users_table">
+                    <thead>
+                        <tr>
+                            <th data-column="email">Email</th>
+                            <th data-column="firstName">Όνομα</th>
+                            <th data-column="lastName">Επώνυμο</th>
+                            <th data-column="role">Ρόλος</th>
+                            <th>Ενέργειες</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users_table_body"></tbody>
+                </table>
+            </div>
+
+            <p id="empty_message" hidden>Δεν βρέθηκαν χρήστες</p>
+        </section>
     </main>
 
     <script src="../js/users.js"></script>

@@ -226,6 +226,40 @@ table {
     border-radius: 20px;
 }
 
+.table-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.table-controls input,
+.table-controls select,
+td input,
+td select {
+    min-height: 2rem;
+    padding: 0.35rem;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#users_table {
+    width: 100%;
+}
+
+#users_table th {
+    cursor: pointer;
+}
+
+#users_table td,
+#users_table th {
+    white-space: nowrap;
+}
+
 tr:nth-child(even) {
   background-color: #f2f2f2
 }

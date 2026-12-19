@@ -1,22 +1,43 @@
 const storageKey = "bookstoreUsers";
 const tableBody = document.getElementById("users_table_body");
 const emptyMessage = document.getElementById("empty_message");
+const searchInput = document.getElementById("user_search");
+const roleFilter = document.getElementById("role_filter");
 
 const users = JSON.parse(localStorage.getItem(storageKey) || "[]");
+let sortColumn = "";
+let sortDirection = "asc";
 
-if (users.length === 0) {
-    emptyMessage.hidden = false;
-} else {
-    users.forEach(function (user) {
-        const row = document.createElement("tr");
+function normalizeRole(role) {
+    if (role === "Administrator") return "Admin";
+    if (role === "Customer") return "User";
+    return role;
+}
 
-        addCell(row, user.email);
-        addCell(row, user.firstName);
-        addCell(row, user.lastName);
-        addCell(row, user.role);
-
-        tableBody.appendChild(row);
+function getFilteredUsers() {
+    const keyword = searchInput.value.trim().toUpperCase();
+    const role = roleFilter.value;
+    const filtered = users.filter(function (user) {
+        const userRole = normalizeRole(user.role);
+        const matchesSearch =
+            (user.firstName || "").toUpperCase().includes(keyword) ||
+            (user.lastName || "").toUpperCase().includes(keyword) ||
+            (user.email || "").toUpperCase().includes(keyword);
+        return matchesSearch && (role === "all" || userRole === role);
     });
+
+    if (sortColumn) {
+        filtered.sort(function (a, b) {
+            let aValue = sortColumn === "role" ? normalizeRole(a.role) : (a[sortColumn] || "");
+            let bValue = sortColumn === "role" ? normalizeRole(b.role) : (b[sortColumn] || "");
+            aValue = String(aValue).toUpperCase();
+            bValue = String(bValue).toUpperCase();
+            if (aValue < bValue) return sortDirection === "asc" ? -1 : 1;
+            if (aValue > bValue) return sortDirection === "asc" ? 1 : -1;
+            return 0;
+        });
+    }
+    return filtered;
 }
 
 function addCell(row, value) {
@@ -25,86 +46,113 @@ function addCell(row, value) {
     row.appendChild(cell);
 }
 
-function userSearch() {
-    input = document.getElementById("user_search");
-    table = document.getElementById("users_table");
-    var filter = input.value.toUpperCase();
-    var tr = table.getElementsByTagName("tr");
+function renderUsers() {
+    tableBody.innerHTML = "";
+    const filteredUsers = getFilteredUsers();
+    emptyMessage.hidden = filteredUsers.length !== 0;
 
-    var searchCriterionSelect = document.getElementById("search_criterion");
-    var criterion = searchCriterionSelect.value;
-    var column;
-    
-    switch (criterion) {
-        case "fname":
-            column = 1;
-            break;
-        case "lname":
-            column = 2;
-            break;
-        case "email":
-            column = 0;
-            break;
-    }
+    filteredUsers.forEach(function (user) {
+        const row = document.createElement("tr");
+        addCell(row, user.email);
+        addCell(row, user.firstName);
+        addCell(row, user.lastName);
+        addCell(row, normalizeRole(user.role));
 
-    for (i = 0; i < tr.length; i++) {
-        td = tr[i].getElementsByTagName("td")[column];
-        if (td) {
-            var txtValue = td.textContent || td.innerText;
-            if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                tr[i].style.display = "";
-            } else {
-                tr[i].style.display = "none";
-            }
-        }
-    }
+        const actionsCell = document.createElement("td");
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.onclick = function () { editUser(user, row); };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = function () { deleteUser(user); };
+
+        actionsCell.appendChild(editButton);
+        actionsCell.appendChild(deleteButton);
+        row.appendChild(actionsCell);
+        tableBody.appendChild(row);
+    });
 }
 
-function sortTable(n) {
-  var table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
-  table = document.getElementById("users_table");
-  switching = true;
-  
-  dir = "asc"; //sorting direction, "asc"ending or "desc"ending
-
-  /* Make a loop that will continue until
-  no switching has been done: */
-  while (switching) {
-    switching = false;
-    rows = table.rows;
-    /* Loop through all table rows (except the
-    first, which contains table headers): */
-    for (i = 1; i < (rows.length - 1); i++) {
-      // Start by saying there should be no switching:
-      shouldSwitch = false;
-      /* Get the two elements you want to compare,
-      one from current row and one from the next: */
-      x = rows[i].getElementsByTagName("TD")[n];
-      y = rows[i + 1].getElementsByTagName("TD")[n];
-      
-      if (dir == "asc") {
-        if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
-          shouldSwitch = true;
-          break;
-        }
-      } else if (dir == "desc") {
-        if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
-          shouldSwitch = true;
-          break;
-        }
-      }
-    }
-    if (shouldSwitch) {
-      rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
-      switching = true;
-      switchcount ++;
-    } else {
-      /* If no switching has been done AND the direction is "asc",
-      set the direction to "desc" and run the while loop again. */
-      if (switchcount == 0 && dir == "asc") {
-        dir = "desc";
-        switching = true;
-      }
-    }
-  }
+function deleteUser(user) {
+    if (!confirm("Να διαγραφεί αυτός ο χρήστης;")) return;
+    const index = users.indexOf(user);
+    users.splice(index, 1);
+    localStorage.setItem(storageKey, JSON.stringify(users));
+    renderUsers();
 }
+
+function editUser(user, row) {
+    row.innerHTML = "";
+    const fields = [
+        { name: "email", value: user.email, type: "email" },
+        { name: "firstName", value: user.firstName, type: "text" },
+        { name: "lastName", value: user.lastName, type: "text" }
+    ];
+    const inputs = [];
+
+    fields.forEach(function (field) {
+        const cell = document.createElement("td");
+        const input = document.createElement("input");
+        input.type = field.type;
+        input.value = field.value;
+        input.required = true;
+        cell.appendChild(input);
+        row.appendChild(cell);
+        inputs.push({ name: field.name, input: input });
+    });
+
+    const roleCell = document.createElement("td");
+    const roleSelect = document.createElement("select");
+    ["Admin", "User"].forEach(function (role) {
+        const option = document.createElement("option");
+        option.value = role;
+        option.textContent = role;
+        option.selected = normalizeRole(user.role) === role;
+        roleSelect.appendChild(option);
+    });
+    roleCell.appendChild(roleSelect);
+    row.appendChild(roleCell);
+
+    const actionsCell = document.createElement("td");
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.textContent = "Save";
+    saveButton.onclick = function () {
+        if (!inputs.every(function (item) { return item.input.checkValidity(); })) {
+            inputs.forEach(function (item) { item.input.reportValidity(); });
+            return;
+        }
+        inputs.forEach(function (item) {
+            user[item.name] = item.input.value.trim();
+        });
+        user.role = roleSelect.value;
+        localStorage.setItem(storageKey, JSON.stringify(users));
+        renderUsers();
+    };
+
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancel";
+    cancelButton.onclick = renderUsers;
+
+    actionsCell.appendChild(saveButton);
+    actionsCell.appendChild(cancelButton);
+    row.appendChild(actionsCell);
+}
+
+searchInput.addEventListener("input", renderUsers);
+roleFilter.addEventListener("change", renderUsers);
+
+document.querySelectorAll("#users_table th[data-column]").forEach(function (header) {
+    header.addEventListener("click", function () {
+        const column = header.dataset.column;
+        sortDirection = sortColumn === column && sortDirection === "asc" ? "desc" : "asc";
+        sortColumn = column;
+        renderUsers();
+    });
+});
+
+renderUsers();
