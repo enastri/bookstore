@@ -133,6 +133,7 @@ form.addEventListener("submit", function (event) {
         lastName: form.elements["lname"].value.trim(),
         role: form.elements["role"].value,
         registrationDate: getToday(),
+        password: form.elements["passwd"].value,
     }));
 
     form.reset();

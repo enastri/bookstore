@@ -1,12 +1,13 @@
 const userStorageKey = "users";
 
 class User {
-    constructor({ email, firstName, lastName, role, registrationDate }) {
+    constructor({ email, firstName, lastName, role, registrationDate, password }) {
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
         this.role = role;
         this.registrationDate = registrationDate;
+        this.password = password;
     }
 }
 
