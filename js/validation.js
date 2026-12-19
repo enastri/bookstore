@@ -16,6 +16,8 @@ const fnameInput = document.getElementById("fname");
 const lnameInput = document.getElementById("lname");
 const passwdInput = document.getElementById("passwd");
 const passwdConfirmInput = document.getElementById("passwd_confirm");
+const roleInputs = form.querySelectorAll('input[name="role"]');
+const roleError = document.getElementById("role_error");
 
 function getToday() {
     const date = new Date();
@@ -64,6 +66,23 @@ for (const name of Object.keys(rules)) {
         updateInfobox();
     });
 }
+
+function validateRole() {
+    const valid = Boolean(form.querySelector('input[name="role"]:checked'));
+    roleError.classList.toggle("ok", valid);
+    roleError.classList.toggle("fail", !valid);
+    roleError.querySelector(".msg").textContent = valid
+        ? "Έγκυρος ρόλος."
+        : "Επιλέξτε Admin ή User.";
+}
+
+roleInputs.forEach(input => {
+    input.addEventListener("change", updateInfobox);
+    input.addEventListener("invalid", () => {
+        validateRole();
+        errorInfobox.hidden = false;
+    });
+});
 
 const errorIds = {
     email: "email_error",
@@ -155,6 +174,7 @@ function validateField(input) {
 }
 
 function updateInfobox() {
+    validateRole();
     const allClear = form.checkValidity();
     errorInfobox.hidden = false;
     errorInfobox.classList.toggle("valid", allClear);
