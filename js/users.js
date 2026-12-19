@@ -1,4 +1,3 @@
-const storageKey = "bookstoreUsers";
 const tableBody = document.getElementById("users_table_body");
 const emptyMessage = document.getElementById("empty_message");
 const searchInput = document.getElementById("user_search");
@@ -8,7 +7,6 @@ const previousPageButton = document.getElementById("previous_page");
 const nextPageButton = document.getElementById("next_page");
 const pageInfo = document.getElementById("page_info");
 
-const users = JSON.parse(localStorage.getItem(storageKey) || "[]");
 const pageSize = 10;
 let sortColumn = "";
 let sortDirection = "asc";
@@ -23,14 +21,7 @@ function normalizeRole(role) {
 function getFilteredUsers() {
     const keyword = searchInput.value.trim().toUpperCase();
     const role = roleFilter.value;
-    const filtered = users.filter(function (user) {
-        const userRole = normalizeRole(user.role);
-        const matchesSearch =
-            (user.firstName || "").toUpperCase().includes(keyword) ||
-            (user.lastName || "").toUpperCase().includes(keyword) ||
-            (user.email || "").toUpperCase().includes(keyword);
-        return matchesSearch && (role === "all" || userRole === role);
-    });
+    const filtered = userStore.search(keyword, role);
 
     if (sortColumn) {
         filtered.sort(function (a, b) {
@@ -92,9 +83,7 @@ function renderUsers() {
 
 function deleteUser(user) {
     if (!confirm("Να διαγραφεί αυτός ο χρήστης;")) return;
-    const index = users.indexOf(user);
-    users.splice(index, 1);
-    localStorage.setItem(storageKey, JSON.stringify(users));
+    userStore.delete(user);
     renderUsers();
 }
 
@@ -119,10 +108,7 @@ function editUser(user, row) {
                 "Το επώνυμο είναι υποχρεωτικό.";
         } else if (name === "email" && !input.validity.valid) {
             message = "Μη έγκυρο email.";
-        } else if (name === "email" && users.some(function (otherUser) {
-            return otherUser !== user &&
-                (otherUser.email || "").trim().toUpperCase() === value.toUpperCase();
-        })) {
+        } else if (name === "email" && userStore.findByEmail(value, user)) {
             message = "Το email χρησιμοποιείται ήδη.";
         } else if (name === "firstName" && !nameRegex.test(value)) {
             message = "Χρησιμοποιήστε κεφαλαία ελληνικά χωρίς τόνους.";
@@ -211,11 +197,12 @@ function editUser(user, row) {
             if (firstInvalid) firstInvalid.input.reportValidity();
             return;
         }
+        const changes = {};
         inputs.forEach(function (item) {
-            user[item.name] = item.input.value.trim();
+            changes[item.name] = item.input.value.trim();
         });
-        user.role = roleSelect.value;
-        localStorage.setItem(storageKey, JSON.stringify(users));
+        changes.role = roleSelect.value;
+        userStore.update(user, changes);
         renderUsers();
     };
 

@@ -29,8 +29,7 @@ function getToday() {
 const rules = {
     email(v) {
         if (!emailRegex.test(v)) return "Μη έγκυρο email.";
-        const users = JSON.parse(localStorage.getItem(storageKey) || "[]");
-        if (users.some(u => u.email === v.trim())) return "Το email χρησιμοποιείται ήδη.";
+        if (userStore.findByEmail(v)) return "Το email χρησιμοποιείται ήδη.";
         return "";
     },
     fname: v => nameRegex.test(v) ? "" : "Μη έγκυρο όνομα.",
@@ -117,8 +116,6 @@ function showPassword() {
     }
 }
 
-const storageKey = "bookstoreUsers";
-
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -130,15 +127,13 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    const users = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    users.push({
+    userStore.add(new User({
         email: form.elements["email"].value.trim(),
         firstName: form.elements["fname"].value.trim(),
         lastName: form.elements["lname"].value.trim(),
         role: form.elements["role"].value,
         registrationDate: getToday(),
-    });
-    localStorage.setItem(storageKey, JSON.stringify(users));
+    }));
 
     form.reset();
     updatePasswordChecklist("");
