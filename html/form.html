@@ -37,10 +37,10 @@
         <input type="email" id="email" name="email" required><br>
 
         <label for="fname">Όνομα:</label><br>
-        <input type="text" id="fname" name="fname" required><br>
+        <input type="text" id="fname" name="fname" pattern="^[Α-Ω][Α-Ω \x2D]*$" required><br>
 
         <label for="lname">Επώνυμο:</label><br>
-        <input type="text" id="lname" name="lname" required><br>
+        <input type="text" id="lname" name="lname" pattern="^[Α-Ω][Α-Ω \x2D]*$" required><br>
 
         <label for="role">Ρόλος Χρήστη:</label><br>
         <input type="radio" id="admin" name="role" value="Admin" required>
@@ -49,10 +49,12 @@
         <label for="customer">User</label><br>
 
         <label for="passwd">Κωδικός:</label><br>
-        <input type="password" id="passwd" name="passwd" required><br>
+        <input type="password" id="passwd" name="passwd" minlength="8"
+               pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&amp;*]).*" required><br>
 
         <label for="passwd_confirm">Επιβεβαίωση Κωδικού:</label><br>
-        <input type="password" id="passwd_confirm" name="passwd_confirm" required><br>
+        <input type="password" id="passwd_confirm" name="passwd_confirm" minlength="8"
+               pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%^&amp;*]).*" required><br>
         
         <label for="show_password">Εμφάνιση Κωδικού:</label><br>
         <input type="checkbox" id="show_password" name="show_password" onclick="showPassword()"><br>
