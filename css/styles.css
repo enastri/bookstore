@@ -242,6 +242,19 @@ td select {
     padding: 0.35rem;
 }
 
+.edit-validation {
+    display: block;
+    min-height: 1em;
+}
+
+.edit-validation.valid {
+    color: #2e7d32;
+}
+
+.edit-validation.invalid {
+    color: #c62828;
+}
+
 .table-wrapper {
     width: 100%;
     overflow-x: auto;

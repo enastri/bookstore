@@ -93,6 +93,41 @@ function editUser(user, row) {
         { name: "lastName", value: user.lastName, type: "text" }
     ];
     const inputs = [];
+    const nameRegex = /^[Α-Ω][Α-Ω- ]*$/;
+
+    function validateField(input, name) {
+        input.setCustomValidity("");
+        const value = input.value.trim();
+        let message = "";
+
+        if (!value) {
+            message = name === "email" ? "Το email είναι υποχρεωτικό." :
+                name === "firstName" ? "Το όνομα είναι υποχρεωτικό." :
+                "Το επώνυμο είναι υποχρεωτικό.";
+        } else if (name === "email" && !input.validity.valid) {
+            message = "Μη έγκυρο email.";
+        } else if (name === "email" && users.some(function (otherUser) {
+            return otherUser !== user &&
+                (otherUser.email || "").trim().toUpperCase() === value.toUpperCase();
+        })) {
+            message = "Το email χρησιμοποιείται ήδη.";
+        } else if (name === "firstName" && !nameRegex.test(value)) {
+            message = "Χρησιμοποιήστε κεφαλαία ελληνικά χωρίς τόνους.";
+        } else if (name === "lastName" && !nameRegex.test(value)) {
+            message = "Χρησιμοποιήστε κεφαλαία ελληνικά χωρίς τόνους.";
+        }
+
+        input.setCustomValidity(message);
+        input.setAttribute("aria-invalid", message ? "true" : "false");
+        return message;
+    }
+
+    function updateFeedback(input, name, feedback) {
+        const message = validateField(input, name);
+        feedback.textContent = message || "Έγκυρο";
+        feedback.classList.toggle("valid", !message);
+        feedback.classList.toggle("invalid", Boolean(message));
+    }
 
     fields.forEach(function (field) {
         const cell = document.createElement("td");
@@ -100,13 +135,24 @@ function editUser(user, row) {
         input.type = field.type;
         input.value = field.value;
         input.required = true;
+        input.setAttribute("aria-label", field.name);
+        const feedback = document.createElement("small");
+        feedback.className = "edit-validation";
+        feedback.setAttribute("aria-live", "polite");
+        input.addEventListener("input", function () {
+            updateFeedback(input, field.name, feedback);
+        });
+        updateFeedback(input, field.name, feedback);
         cell.appendChild(input);
+        cell.appendChild(feedback);
         row.appendChild(cell);
-        inputs.push({ name: field.name, input: input });
+        inputs.push({ name: field.name, input: input, feedback: feedback });
     });
 
     const roleCell = document.createElement("td");
     const roleSelect = document.createElement("select");
+    roleSelect.required = true;
+    roleSelect.setAttribute("aria-label", "Ρόλος");
     ["Admin", "User"].forEach(function (role) {
         const option = document.createElement("option");
         option.value = role;
@@ -114,7 +160,18 @@ function editUser(user, row) {
         option.selected = normalizeRole(user.role) === role;
         roleSelect.appendChild(option);
     });
+    const roleFeedback = document.createElement("small");
+    roleFeedback.className = "edit-validation valid";
+    roleFeedback.setAttribute("aria-live", "polite");
+    roleFeedback.textContent = "Έγκυρο";
+    roleSelect.addEventListener("change", function () {
+        const valid = roleSelect.checkValidity();
+        roleFeedback.textContent = valid ? "Έγκυρο" : "Επιλέξτε ρόλο.";
+        roleFeedback.classList.toggle("valid", valid);
+        roleFeedback.classList.toggle("invalid", !valid);
+    });
     roleCell.appendChild(roleSelect);
+    roleCell.appendChild(roleFeedback);
     row.appendChild(roleCell);
 
     const dateCell = document.createElement("td");
@@ -126,8 +183,19 @@ function editUser(user, row) {
     saveButton.type = "button";
     saveButton.textContent = "Save";
     saveButton.onclick = function () {
-        if (!inputs.every(function (item) { return item.input.checkValidity(); })) {
-            inputs.forEach(function (item) { item.input.reportValidity(); });
+        let valid = true;
+        inputs.forEach(function (item) {
+            if (updateFeedback(item.input, item.name, item.feedback)) valid = false;
+        });
+        if (!roleSelect.checkValidity()) {
+            valid = false;
+            roleSelect.reportValidity();
+        }
+        if (!valid) {
+            const firstInvalid = inputs.find(function (item) {
+                return !item.input.checkValidity();
+            });
+            if (firstInvalid) firstInvalid.input.reportValidity();
             return;
         }
         inputs.forEach(function (item) {
