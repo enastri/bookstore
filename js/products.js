@@ -142,6 +142,9 @@ function productSearch() {
         case "price":
             column = 2;
             break;
+        case "availability":
+            column = 3;
+            break;
     }
 
     for (i = 0; i < tr.length; i++) {
