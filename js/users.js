@@ -90,8 +90,7 @@ function editUser(user, row) {
     const fields = [
         { name: "email", value: user.email, type: "email" },
         { name: "firstName", value: user.firstName, type: "text" },
-        { name: "lastName", value: user.lastName, type: "text" },
-        { name: "registrationDate", value: user.registrationDate || "", type: "date" }
+        { name: "lastName", value: user.lastName, type: "text" }
     ];
     const inputs = [];
 
@@ -117,6 +116,10 @@ function editUser(user, row) {
     });
     roleCell.appendChild(roleSelect);
     row.appendChild(roleCell);
+
+    const dateCell = document.createElement("td");
+    dateCell.textContent = user.registrationDate || "";
+    row.appendChild(dateCell);
 
     const actionsCell = document.createElement("td");
     const saveButton = document.createElement("button");
