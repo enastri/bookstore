@@ -3,10 +3,16 @@ const tableBody = document.getElementById("users_table_body");
 const emptyMessage = document.getElementById("empty_message");
 const searchInput = document.getElementById("user_search");
 const roleFilter = document.getElementById("role_filter");
+const pagination = document.getElementById("users_pagination");
+const previousPageButton = document.getElementById("previous_page");
+const nextPageButton = document.getElementById("next_page");
+const pageInfo = document.getElementById("page_info");
 
 const users = JSON.parse(localStorage.getItem(storageKey) || "[]");
+const pageSize = 10;
 let sortColumn = "";
 let sortDirection = "asc";
+let currentPage = 1;
 
 function normalizeRole(role) {
     if (role === "Administrator") return "Admin";
@@ -49,9 +55,16 @@ function addCell(row, value) {
 function renderUsers() {
     tableBody.innerHTML = "";
     const filteredUsers = getFilteredUsers();
+    const totalPages = Math.ceil(filteredUsers.length / pageSize);
+    currentPage = totalPages === 0 ? 1 : Math.min(currentPage, totalPages);
     emptyMessage.hidden = filteredUsers.length !== 0;
+    pagination.hidden = totalPages <= 1;
+    pageInfo.textContent = totalPages ? `Σελίδα ${currentPage} από ${totalPages}` : "";
+    previousPageButton.disabled = currentPage <= 1;
+    nextPageButton.disabled = currentPage >= totalPages;
 
-    filteredUsers.forEach(function (user) {
+    const startIndex = (currentPage - 1) * pageSize;
+    filteredUsers.slice(startIndex, startIndex + pageSize).forEach(function (user) {
         const row = document.createElement("tr");
         addCell(row, user.email);
         addCell(row, user.firstName);
@@ -216,14 +229,36 @@ function editUser(user, row) {
     row.appendChild(actionsCell);
 }
 
-searchInput.addEventListener("input", renderUsers);
-roleFilter.addEventListener("change", renderUsers);
+searchInput.addEventListener("input", function () {
+    currentPage = 1;
+    renderUsers();
+});
+roleFilter.addEventListener("change", function () {
+    currentPage = 1;
+    renderUsers();
+});
+
+previousPageButton.addEventListener("click", function () {
+    if (currentPage > 1) {
+        currentPage--;
+        renderUsers();
+    }
+});
+
+nextPageButton.addEventListener("click", function () {
+    const totalPages = Math.ceil(getFilteredUsers().length / pageSize);
+    if (currentPage < totalPages) {
+        currentPage++;
+        renderUsers();
+    }
+});
 
 document.querySelectorAll("#users_table th[data-column]").forEach(function (header) {
     header.addEventListener("click", function () {
         const column = header.dataset.column;
         sortDirection = sortColumn === column && sortDirection === "asc" ? "desc" : "asc";
         sortColumn = column;
+        currentPage = 1;
         renderUsers();
     });
 });
