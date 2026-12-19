@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,47 +51,47 @@
             </form>
         </section>
 
-        <p>
+        <div class="table-controls">
+            <label for="search_criterion">Αναζήτηση κατά:</label>
             <select id="search_criterion">
                 <option value="title">Τίτλος</option>
                 <option value="genre">Είδος</option>
                 <option value="price">Τιμή</option>
                 <option value="availability">Διαθεσιμότητα</option>
             </select>
-            <input type="text" id="product_search" onkeyup="productSearch()" placeholder="Search..">
-        </p>
+            <label for="product_search">Λέξη-κλειδί:</label>
+            <input type="search" id="product_search" onkeyup="productSearch()" placeholder="Αναζήτηση...">
+        </div>
 
-        <table id="products_table">
-            <thead>
-                <tr>
-                    <th onclick="sortTable(0)">Τίτλος</th>
-                    <th onclick="sortTable(1)">Είδος</th>
-                    <th onclick="sortTable(2)">Τιμή</th>
-                    <th onclick="sortTable(3)">Διαθεσιμότητα</th>
-                    <th>Ενέργειες</th>
-                </tr>
-            </thead>
-            <tbody id="products_table_body"></tbody>
-        </table>
+        <div class="table-wrapper">
+            <table id="products_table">
+                <caption>Κατάλογος προϊόντων</caption>
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Τίτλος</th>
+                        <th onclick="sortTable(1)">Είδος</th>
+                        <th onclick="sortTable(2)">Τιμή</th>
+                        <th onclick="sortTable(3)">Διαθεσιμότητα</th>
+                        <th>Ενέργειες</th>
+                    </tr>
+                </thead>
+                <tbody id="products_table_body"></tbody>
+            </table>
+        </div>
 
         <p id="empty_message" hidden>Δεν έχουν αποθηκευτεί ακόμη προϊόντα.</p>
         <button id="loader" onclick="loadFromJSON()">Φόρτωση από αρχείο</button>
     </main>
 
+    <footer>
+        <div class="contact-info">
+            <p>Χαρά Γλυνάτση<br>Αριθμός Μητρώου: 3210040</p>
+        </div>
+        <div class="contact-info">
+            <p>Πολύβιος Τσίτσος<br>Αριθμός Μητρώου: 3170163</p>
+        </div>
+    </footer>
+
     <script src="../js/products.js"></script>
 </body>
-
-
-<footer>
-<div class="contact-info">
-    <p>Χαρά Γλυνάτση<br>
-        Αριθμός Μητρώου: 3210040
-    </p>
-</div>
-<div class="contact-info">
-    <p>Πολύβιος Τσίτσος<br>
-        Αριθμός Μητρώου: 3170163
-    </p>
-</div>
-</footer>
 </html>
