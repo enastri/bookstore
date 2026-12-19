@@ -1,6 +1,8 @@
+
 const storageKey = "products";
 const tableBody = document.getElementById("products_table_body");
 const emptyMessage = document.getElementById("empty_message");
+const productForm = document.getElementById("product_form");
 
 const products = JSON.parse(localStorage.getItem(storageKey) || "[]");
 
@@ -17,9 +19,10 @@ function loadFromJSON() {
         });
 }
 
-if (products.length === 0) {
-    emptyMessage.hidden = false;
-} else {
+function renderProducts() {
+    tableBody.innerHTML = "";
+    emptyMessage.hidden = products.length !== 0;
+
     products.forEach(function (product, index) {
         const row = document.createElement("tr");
 
@@ -44,6 +47,29 @@ if (products.length === 0) {
         tableBody.appendChild(row);
     });
 }
+
+renderProducts();
+
+productForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!productForm.checkValidity()) {
+        productForm.reportValidity();
+        return;
+    }
+
+    const formData = new FormData(productForm);
+    products.push({
+        title: formData.get("title").trim(),
+        genre: formData.get("genre").trim(),
+        price: Number(formData.get("price")),
+        availability: formData.get("availability") === "true"
+    });
+
+    localStorage.setItem(storageKey, JSON.stringify(products));
+    productForm.reset();
+    renderProducts();
+});
 
 function addCell(row, value) {
     const cell = document.createElement("td");
