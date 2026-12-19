@@ -46,6 +46,8 @@
         <input type="radio" id="customer" name="role" value="User" required>
         <label for="customer">User</label><br>
 
+        <label for="registration_date">Ημερομηνία εγγραφής:</label><br>
+        <input type="date" id="registration_date" name="registration_date" required><br>
 
         <label for="passwd">Κωδικός:</label><br>
         <input type="password" id="passwd" name="passwd" required><br>
@@ -64,6 +66,7 @@
             <li id="email_error"><strong>E-Mail:</strong> <span class="msg"></span></li>
             <li id="fname_error"><strong>Όνομα:</strong> <span class="msg"></span></li>
             <li id="lname_error"><strong>Επώνυμο:</strong> <span class="msg"></span></li>
+            <li id="registration_date_error"><strong>Ημερομηνία εγγραφής:</strong> <span class="msg"></span></li>
             <li id="passwd_error">
                 <strong>Κωδικός:</strong>
                 <ul id="passwd_rules"></ul>

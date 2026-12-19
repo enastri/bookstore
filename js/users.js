@@ -57,6 +57,7 @@ function renderUsers() {
         addCell(row, user.firstName);
         addCell(row, user.lastName);
         addCell(row, normalizeRole(user.role));
+        addCell(row, user.registrationDate || "");
 
         const actionsCell = document.createElement("td");
         const editButton = document.createElement("button");
@@ -89,7 +90,8 @@ function editUser(user, row) {
     const fields = [
         { name: "email", value: user.email, type: "email" },
         { name: "firstName", value: user.firstName, type: "text" },
-        { name: "lastName", value: user.lastName, type: "text" }
+        { name: "lastName", value: user.lastName, type: "text" },
+        { name: "registrationDate", value: user.registrationDate || "", type: "date" }
     ];
     const inputs = [];
 

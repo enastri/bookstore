@@ -16,6 +16,10 @@ const fnameInput = document.getElementById("fname");
 const lnameInput = document.getElementById("lname");
 const passwdInput = document.getElementById("passwd");
 const passwdConfirmInput = document.getElementById("passwd_confirm");
+const registrationDateInput = document.getElementById("registration_date");
+
+const today = new Date().toISOString().split("T")[0];
+registrationDateInput.value = today;
 
 const rules = {
     email(v) {
@@ -26,6 +30,7 @@ const rules = {
     },
     fname: v => nameRegex.test(v) ? "" : "Μη έγκυρο όνομα.",
     lname: v => nameRegex.test(v) ? "" : "Μη έγκυρο επώνυμο.",
+    registration_date: v => v ? "" : "Επιλέξτε ημερομηνία εγγραφής.",
     passwd: v => passwdRules.find(r => !r.test(v))?.message ?? "",
     passwd_confirm: v => v === form.elements["passwd"].value ? "" : "Οι κωδικοί δεν ταιριάζουν.",
 };
@@ -62,6 +67,7 @@ const errorIds = {
     email: "email_error",
     fname: "fname_error",
     lname: "lname_error",
+    registration_date: "registration_date_error",
     passwd: "passwd_error",
     passwd_confirm: "passwd_match_error",
 };
@@ -70,6 +76,7 @@ const okMessages = {
     email: "Σωστό email.",
     fname: "Σωστό όνομα.",
     lname: "Σωστό επώνυμο.",
+    registration_date: "Σωστή ημερομηνία.",
     passwd: "",
     passwd_confirm: "Οι κωδικοί ταιριάζουν.",
 };
@@ -110,10 +117,12 @@ form.addEventListener("submit", function (event) {
         firstName: form.elements["fname"].value.trim(),
         lastName: form.elements["lname"].value.trim(),
         role: form.elements["role"].value,
+        registrationDate: form.elements["registration_date"].value,
     });
     localStorage.setItem(storageKey, JSON.stringify(users));
 
     form.reset();
+    registrationDateInput.value = today;
     updatePasswordChecklist("");
     document.querySelectorAll(".checks > li").forEach(li => li.classList.remove("ok", "fail"));
     document.querySelectorAll(".checks .msg").forEach(m => m.textContent = "");
