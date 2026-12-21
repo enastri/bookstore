@@ -12,5 +12,26 @@
         "genre": "Mystery",
         "price": 20,
         "availability": false
+    },
+    {
+        "title": "Nevada",
+        "author": "Imogen Binnie",
+        "genre": "Literary Fiction",
+        "price": 15,
+        "availability": true
+    },
+    {
+        "title": "Stag Dance",
+        "author": "Torrey Peters",
+        "genre": "Literary Fiction",
+        "price": 25,
+        "availability": true
+    },
+    {
+        "title": "1 Over X",
+        "author": "Bavitz",
+        "genre": "Horror",
+        "price": 0,
+        "availability": false
     }
 ]

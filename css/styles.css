@@ -64,16 +64,8 @@ header h2 {
     border-radius: 2px;
 }
 
-@media (max-width: 700px) {
-    .navbutton {
-        display: block;
-    }
-    .navigation {
-        display: none;
-    }
-    .navigation.open {
-        display: block;
-    }
+main section {
+    margin-top: 1rem;
 }
 
 @media (min-width: 701px) {
@@ -99,6 +91,20 @@ main {
     min-height: 70vh;
     margin: 0em 5rem;
     padding: 0rem 1rem;
+}
+
+
+@media (max-width: 700px) {
+    .navbutton {
+        display: block;
+    }
+    .navigation {
+        display: none;
+    }
+    .navigation.open {
+        display: block;
+    }
+    main { margin: 0 1rem; }
 }
 
 footer {
@@ -220,6 +226,8 @@ table, th, td {
 }
 
 table {
+    width: 100%;
+    min-width: 500px;
     border-collapse: collapse;
     margin-top: 1rem;
     border: 1px solid black;
@@ -256,7 +264,7 @@ td select {
 }
 
 .table-wrapper {
-    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
 }
 
@@ -290,5 +298,5 @@ td select {
 }
 
 tr:nth-child(even) {
-  background-color: #f2f2f2
+  background-color: #f2f2f2;
 }
